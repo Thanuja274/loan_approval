@@ -1,0 +1,30 @@
+name: Loan Approval MLOps CI
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          pip install pandas numpy scikit-learn joblib pytest
+
+      - name: Validate Python Files
+        run: |
+          python -m py_compile mlflow_track.py pipeline.py
+
+      - name: Run Tests
+        run: pytest -q
+
+      - name: Run Pipeline
+        run: python pipeline.py
